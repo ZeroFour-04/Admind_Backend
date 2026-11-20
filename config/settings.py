@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     "rest_framework",
+    "corsheaders",
     "django_otp",
     "django_otp.plugins.otp_totp",
     "django_otp.plugins.otp_static",
@@ -114,6 +115,8 @@ CORREO_EN_SEGUNDO_PLANO = os.environ.get("CORREO_EN_SEGUNDO_PLANO", "True") == "
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     "whitenoise.middleware.WhiteNoiseMiddleware",
+    # Antes de CommonMiddleware, para que también las respuestas de error lleven las cabeceras CORS.
+    "corsheaders.middleware.CorsMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -121,6 +124,18 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+# CORS: el navegador solo deja que el JavaScript de estos orígenes lea las respuestas de la API.
+# Hoy el navegador no llama a la API (el servidor del frontend lo hace de servidor a servidor, y
+# ahí CORS no aplica); la lista blanca cierra la puerta a que lo haga el JavaScript de otro sitio.
+# Nunca "*": cada origen va escrito, con esquema y puerto, separado por comas.
+CORS_ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get("CORS_ALLOWED_ORIGINS", "http://127.0.0.1:8001,http://localhost:8001").split(",")
+    if origin.strip()
+]
+# El token viaja en la cabecera Authorization, no en cookies: no hace falta permitir credenciales.
+CORS_ALLOW_CREDENTIALS = False
 
 ROOT_URLCONF = 'config.urls'
 

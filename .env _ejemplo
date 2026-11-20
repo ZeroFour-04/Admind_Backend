@@ -18,3 +18,7 @@ DJANGO_DEBUG=True
 # EMAIL_HOST_USER=
 # EMAIL_HOST_PASSWORD=
 # DEFAULT_FROM_EMAIL=AdMind <correo@dominio.com>
+
+# CORS: orígenes que pueden leer la API desde un navegador, con esquema y puerto, separados por comas.
+# En la nube, solo el del frontend (https://admind.detkor.com). Nunca "*".
+# CORS_ALLOWED_ORIGINS=http://127.0.0.1:8001,http://localhost:8001

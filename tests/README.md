@@ -10,6 +10,7 @@ Se llama `tests` y no `pruebas` para no confundirla con la rama `pruebas`.
 - `esquema/`: tablas globales y auditoría de solo inserción
 - `archivos/`: la validación de comprobantes por su firma (funciones puras, sin base de datos)
 - `concurrencia/`: bloqueos simultáneos
+- `seguridad/`: CORS (solo el origen del frontend recibe permiso)
 
 Herramientas: `pytest`, `pytest-django` y `factory-boy` (§7.1).
 
